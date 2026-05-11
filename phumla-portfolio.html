@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phumla Mlamla · Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #FAF7F2;
+      --blush:    #F2D9D0;
+      --rose:     #C97B6A;
+      --sage:     #A8B89C;
+      --sage-dk:  #6D8A63;
+      --warm:     #E8DDD0;
+      --ink:      #2C2320;
+      --muted:    #7A6B65;
+      --white:    #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(250,247,242,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(169,136,116,0.12);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-style: italic;
+      color: var(--rose); letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--muted); transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* ── ABOUT CANVAS ──────────────────────────────────── */
+    #about {
+      min-height: 100vh;
+      padding: 9rem 5rem 6rem;
+      position: relative; overflow: hidden;
+      background: var(--cream);
+    }
+
+    /* soft background orbs */
+    #about::before, #about::after {
+      content: '';
+      position: absolute; border-radius: 50%;
+      pointer-events: none;
+    }
+    #about::before {
+      width: 600px; height: 600px;
+      top: -100px; right: -150px;
+      background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+      opacity: 0.55;
+    }
+    #about::after {
+      width: 400px; height: 400px;
+      bottom: 0; left: -80px;
+      background: radial-gradient(circle, rgba(168,184,156,0.35) 0%, transparent 70%);
+    }
+
+    /* ── top strip: label + name side by side ── */
+    .canvas-top {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      position: relative; z-index: 2;
+    }
+    .canvas-name-block {}
+    .canvas-eyebrow {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--sage-dk);
+      margin-bottom: 0.8rem;
+    }
+    .canvas-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 7vw, 7rem);
+      font-weight: 300; line-height: 0.95;
+      color: var(--ink);
+    }
+    .canvas-name em { font-style: italic; color: var(--rose); }
+    .canvas-title-pill {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic; font-weight: 300;
+      color: var(--muted);
+      border-left: 2px solid var(--rose);
+      padding-left: 1rem; line-height: 1.6;
+      max-width: 280px;
+    }
+
+    /* ── main canvas grid ── */
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.6fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+      position: relative; z-index: 2;
+    }
+
+    .canvas-card {
+      background: var(--white);
+      border-radius: 20px;
+      border: 1px solid rgba(169,136,116,0.1);
+      padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .canvas-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(44,35,32,0.07);
+    }
+
+    /* bio card — spans col 1 row 1+2 */
+    .card-bio {
+      grid-column: 1; grid-row: 1 / 3;
+      background: var(--ink);
+    }
+    .card-bio .bio-label {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 1.2rem;
+    }
+    .card-bio p {
+      font-size: 0.92rem; line-height: 1.9;
+      color: rgba(250,247,242,0.7);
+      margin-bottom: 1.2rem;
+    }
+    .card-bio p strong { color: var(--cream); font-weight: 500; }
+    .card-bio p:last-of-type { margin-bottom: 0; }
+
+    /* pull quote card */
+    .card-quote {
+      grid-column: 2; grid-row: 1;
+      background: var(--blush);
+      display: flex; flex-direction: column; justify-content: center;
+      text-align: center;
+      border: none;
+    }
+    .card-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-style: italic;
+      color: var(--rose); line-height: 1.6;
+    }
+    .card-quote cite {
+      display: block; margin-top: 0.8rem;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* location + availability card */
+    .card-meta-top {
+      grid-column: 3; grid-row: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 1rem;
+    }
+    .meta-row {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+    }
+    .meta-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .meta-label {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .meta-value { font-size: 0.88rem; color: var(--ink); }
+
+    /* stats row */
+    .card-stats {
+      grid-column: 2; grid-row: 2;
+      background: var(--sage);
+      border: none;
+      display: flex; flex-direction: column;
+      gap: 1.2rem; justify-content: center;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem; font-weight: 600;
+      color: var(--white); line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.75); margin-top: 0.2rem;
+    }
+
+    /* badges + cta card */
+    .card-meta-bottom {
+      grid-column: 3; grid-row: 2;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+    }
+    .canvas-badges {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--sage);
+      border-radius: 100px; color: var(--sage-dk);
+      background: rgba(168,184,156,0.1);
+    }
+    .hero-cta {
+      display: inline-block; align-self: flex-start;
+      padding: 0.85rem 2.2rem;
+      background: var(--rose); color: var(--white);
+      border-radius: 100px; text-decoration: none;
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .hero-cta:hover { background: #b86a59; transform: translateY(-2px); }
+
+    /* ── SECTION BASE ──────────────────────────────────── */
+    section { padding: 7rem 5rem; }
+    .section-eyebrow {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--sage-dk);
+      margin-bottom: 0.8rem;
+    }
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300; line-height: 1.15;
+      color: var(--ink); margin-bottom: 3rem;
+    }
+    .section-heading em { font-style: italic; color: var(--rose); }
+
+    .skill-card-wide {
+      background: var(--cream);
+      border-radius: 20px; padding: 2rem;
+      border: 1px solid rgba(169,136,116,0.1);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .skill-card-wide:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(44,35,32,0.08); }
+
+    .ai-tools-grid {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .ai-tool-chip {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; font-weight: 500;
+      padding: 0.45rem 1rem;
+      background: var(--white);
+      border: 1px solid rgba(169,136,116,0.15);
+      border-radius: 100px;
+      color: var(--ink);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .ai-tool-chip:hover { border-color: var(--rose); transform: translateY(-2px); }
+    .ai-tool-dot {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    }
+    .ai-tool-dot.rose  { background: var(--rose); }
+    .ai-tool-dot.sage  { background: var(--sage-dk); }
+    .ai-tool-dot.warm  { background: #C8A882; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+    .skill-card {
+      background: var(--cream);
+      border-radius: 20px; padding: 2rem;
+      border: 1px solid rgba(169,136,116,0.1);
+    /* ── STRENGTHS ─────────────────────────────────────── */
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .strength-category {
+      background: var(--white);
+      border-radius: 24px; padding: 2rem;
+      border: 1px solid rgba(169,136,116,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .strength-category:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(44,35,32,0.07); }
+    .strength-cat-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.8rem; padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(169,136,116,0.1);
+    }
+    .strength-cat-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .strength-cat-label {
+      font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem;
+    }
+    .strength-cat-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; color: var(--ink);
+    }
+    .strength-list { display: flex; flex-direction: column; gap: 1.4rem; }
+    .strength-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .strength-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300;
+      color: var(--rose); line-height: 1; flex-shrink: 0; width: 28px;
+    }
+    .strength-item strong {
+      display: block; font-size: 0.88rem;
+      font-weight: 600; color: var(--ink); margin-bottom: 0.25rem;
+    }
+    .strength-item p { font-size: 0.8rem; line-height: 1.65; color: var(--muted); }
+
+    /* ── SKILLS ────────────────────────────────────────── */
+    #skills { background: var(--white); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+    .skill-card {
+      background: var(--cream);
+      border-radius: 20px; padding: 2rem;
+      border: 1px solid rgba(169,136,116,0.1);
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--sage));
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(44,35,32,0.08); }
+    .skill-card:hover::before { opacity: 1; }
+    .skill-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem; font-size: 1.3rem;
+    }
+    .skill-icon.rose  { background: rgba(201,123,106,0.12); }
+    .skill-icon.sage  { background: rgba(109,138,99,0.12); }
+    .skill-icon.warm  { background: rgba(232,221,208,0.5); }
+    .skill-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 0.6rem;
+    }
+    .skill-card p { font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .skill-tag {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.25rem 0.75rem;
+      border-radius: 100px; background: var(--blush); color: var(--rose);
+    }
+
+    /* ── AI PORTFOLIO ──────────────────────────────────── */
+    #portfolio { background: var(--cream); }
+    .portfolio-intro {
+      max-width: 560px; font-size: 0.95rem; line-height: 1.85;
+      color: var(--muted); margin-bottom: 3.5rem;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .portfolio-card {
+      background: var(--white);
+      border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(169,136,116,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(44,35,32,0.1); }
+    .portfolio-card:first-child { grid-column: span 2; }
+    .card-banner {
+      height: 180px;
+      display: flex; align-items: flex-end;
+      padding: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .card-banner.ai    { background: linear-gradient(135deg, #C97B6A, #E8B4A8); }
+    .card-banner.data  { background: linear-gradient(135deg, #A8B89C, #6D8A63); }
+    .card-banner.tools { background: linear-gradient(135deg, #D4C4B0, #C97B6A); }
+    .card-banner.wide  { height: 200px; background: linear-gradient(135deg, #2C2320, #6D4C41); }
+    .card-banner-icon {
+      font-size: 4rem; position: absolute;
+      right: 1.5rem; top: 50%; transform: translateY(-50%);
+      opacity: 0.25;
+    }
+    .card-banner-tag {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.3rem 0.8rem;
+      border-radius: 100px; background: rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.9);
+    }
+    .card-body { padding: 1.8rem; }
+    .card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 0.5rem;
+    }
+    .card-body p { font-size: 0.85rem; line-height: 1.75; color: var(--muted); }
+    .card-meta {
+      display: flex; align-items: center; gap: 1rem;
+      margin-top: 1.2rem;
+    }
+    .card-pill {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+    }
+    .pill-rose { background: rgba(201,123,106,0.1); color: var(--rose); }
+    .pill-sage { background: rgba(109,138,99,0.1); color: var(--sage-dk); }
+
+    /* ── CONTACT ───────────────────────────────────────── */
+    #contact {
+      background: var(--ink);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      padding: 7rem 5rem;
+    }
+    .contact-left .section-eyebrow { color: var(--sage); }
+    .contact-left .section-heading { color: var(--cream); margin-bottom: 1.5rem; }
+    .contact-left p {
+      font-size: 0.92rem; line-height: 1.85;
+      color: rgba(250,247,242,0.55);
+      margin-bottom: 2.5rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .contact-link:hover { opacity: 0.75; }
+    .contact-link-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(250,247,242,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-link-text { font-size: 0.88rem; color: rgba(250,247,242,0.75); }
+    .contact-link-text strong { display: block; font-weight: 500; color: var(--cream); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(250,247,242,0.4);
+    }
+    .form-group input,
+    .form-group textarea {
+      background: rgba(250,247,242,0.06);
+      border: 1px solid rgba(250,247,242,0.12);
+      border-radius: 10px; padding: 0.9rem 1.1rem;
+      color: var(--cream); font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; outline: none;
+      transition: border-color 0.25s;
+      resize: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(250,247,242,0.25); }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--rose); }
+    .form-group textarea { height: 110px; }
+    .form-submit {
+      align-self: flex-start;
+      padding: 0.85rem 2.2rem;
+      background: var(--rose); color: var(--white);
+      border: none; border-radius: 100px; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .form-submit:hover { background: #b86a59; transform: translateY(-2px); }
+
+    .card-link {
+      display: inline-block; margin-left: auto;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--rose); text-decoration: none;
+      border-bottom: 1px solid rgba(201,123,106,0.3);
+      padding-bottom: 1px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .card-link:hover { color: #b86a59; border-color: #b86a59; }
+    footer {
+      background: #1C1613; padding: 2rem 5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p { font-size: 0.78rem; color: rgba(250,247,242,0.3); }
+    footer a { color: var(--rose); text-decoration: none; }
+
+    /* ── FADE-IN ───────────────────────────────────────── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      #about { padding: 7rem 1.8rem 4rem; }
+      .canvas-top { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .canvas-grid { grid-template-columns: 1fr; }
+      .card-bio { grid-column: 1; grid-row: auto; }
+      section { padding: 5rem 1.8rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-card:first-child { grid-column: span 1; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.8rem; }
+      footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Phumla Mlamla</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">AI Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://drive.google.com/file/d/1wjEw5FTvFz8l-VIeTVcVAy7vf8CeaAzK/view?usp=drivesdk" target="_blank" style="color:var(--rose); border:1px solid var(--rose); padding:0.35rem 0.9rem; border-radius:100px; letter-spacing:0.08em;">Download CV ↓</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT CANVAS -->
+<section id="about">
+
+  <!-- Top strip: name + title -->
+  <div class="canvas-top fade-in">
+    <div class="canvas-name-block">
+      <p class="canvas-eyebrow">ALX Africa · Career Essentials in AI · 2024</p>
+      <h1 class="canvas-name">Phumla<br><em>Mlamla</em></h1>
+    </div>
+    <div class="canvas-title-pill">
+      Chemical Engineer<br>Data &amp; Business Analyst<br>MBA Candidate
+    </div>
+  </div>
+
+  <!-- Canvas grid -->
+  <div class="canvas-grid">
+
+    <!-- BIO — dark card spanning full height -->
+    <div class="canvas-card card-bio fade-in">
+      <p class="bio-label">Professional Bio</p>
+      <p>I am a <strong>Chemical Engineer, Data Analyst, and MBA candidate</strong> with over six years of experience at the intersection of process intelligence, quality management, and data-driven decision-making.</p>
+      <p>My career has taken me from the control rooms of <strong>Astron Energy's refinery</strong> — where I optimised fuel production processes and cut plant downtime by 15% — to the quality labs of <strong>PFNonwovens</strong>, where I build dashboards, lead product development trials, and drive waste reduction across global manufacturing lines.</p>
+      <p>My foundation is scientific. I hold a BSc in Botany &amp; Zoology, advanced qualifications in Chemical Engineering from <strong>Cape Peninsula University of Technology</strong>, and a Postgraduate Diploma in Management from Regent Business School. I am currently completing my <strong>MBA at UKZN</strong>, deepening my ability to lead at the business strategy level.</p>
+      <p>In 2024, I was selected for <strong>McKinsey &amp; Company's Next Generation Women Leaders Program</strong> — a recognition that affirmed my commitment to purposeful, high-impact leadership. That same year, I began building specialist capability in <strong>artificial intelligence</strong> through ALX Africa.</p>
+      <p>I am multilingual across <strong>five South African languages</strong> — English, Xhosa, Zulu, Sesotho, and Setswana — which means I don't just analyse organisations, I understand the people inside them.</p>
+    </div>
+
+    <!-- PULL QUOTE -->
+    <div class="canvas-card card-quote fade-in">
+      <blockquote>"Engineering rigour meets human-centred innovation."</blockquote>
+      <cite>— Phumla Mlamla</cite>
+    </div>
+
+    <!-- META: location, availability, education -->
+    <div class="canvas-card card-meta-top fade-in">
+      <div class="meta-row">
+        <div class="meta-icon">📍</div>
+        <div>
+          <div class="meta-label">Location</div>
+          <div class="meta-value">Cape Town, Western Cape, SA</div>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-icon">🎓</div>
+        <div>
+          <div class="meta-label">Education</div>
+          <div class="meta-value">MBA · UKZN (In Progress)</div>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-icon">✨</div>
+        <div>
+          <div class="meta-label">Recognition</div>
+          <div class="meta-value">McKinsey NGLP 2024</div>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-icon">🤖</div>
+        <div>
+          <div class="meta-label">Current Focus</div>
+          <div class="meta-value">AI · Data Science · ALX Africa</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="canvas-card card-stats fade-in">
+      <div class="stat-item">
+        <div class="stat-num">6+</div>
+        <div class="stat-lbl">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15%</div>
+        <div class="stat-lbl">Downtime Reduced</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">20%</div>
+        <div class="stat-lbl">Emissions Cut</div>
+      </div>
+    </div>
+
+    <!-- BADGES + CTA -->
+    <div class="canvas-card card-meta-bottom fade-in">
+      <div>
+        <p class="meta-label" style="margin-bottom:0.8rem">Highlights</p>
+        <div class="canvas-badges">
+          <span class="badge">Cape Town, SA</span>
+          <span class="badge">McKinsey NGL</span>
+          <span class="badge">MBA Candidate</span>
+          <span class="badge">Lean Six Sigma</span>
+          <span class="badge">Power BI</span>
+          <span class="badge">ALX Africa AI</span>
+          <span class="badge">5 SA Languages</span>
+        </div>
+      </div>
+      <a href="#portfolio" class="hero-cta">View AI Portfolio →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-eyebrow fade-in">What I Bring</p>
+  <h2 class="section-heading fade-in">Skills &amp; <em>Expertise</em></h2>
+
+  <!-- Row 1: Technical skills — 3 columns -->
+  <div class="skills-grid" style="margin-bottom:1.8rem;">
+    <div class="skill-card fade-in">
+      <div class="skill-icon rose">📊</div>
+      <h3>Data &amp; Analytics</h3>
+      <p>Transforming raw data into actionable intelligence through dashboards, reports, and statistical insight.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Excel Advanced</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Visualisation</span>
+        <span class="skill-tag">Infogram</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon sage">⚙️</div>
+      <h3>Process &amp; Engineering</h3>
+      <p>Lean Six Sigma-driven optimisation across refinery and manufacturing environments with measurable results.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Lean Six Sigma</span>
+        <span class="skill-tag">Aspen HYSYS</span>
+        <span class="skill-tag">Root Cause Analysis</span>
+        <span class="skill-tag">HAZOP</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon rose">📋</div>
+      <h3>Business Analysis</h3>
+      <p>Requirements gathering, stakeholder communication, and process mapping to align teams around shared goals.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Requirements Analysis</span>
+        <span class="skill-tag">Agile</span>
+        <span class="skill-tag">MS Visio</span>
+        <span class="skill-tag">QMS</span>
+        <span class="skill-tag">ClickUp</span>
+        <span class="skill-tag">Miro</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: AI Tools — full width card -->
+  <div class="skill-card skill-card-wide fade-in" style="margin-bottom:1.8rem;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:1.2rem;">
+      <div>
+        <div class="skill-icon warm" style="margin-bottom:0.8rem;">🤖</div>
+        <h3>AI Tools &amp; Platforms</h3>
+        <p style="max-width:560px;">Hands-on experience with 20 AI tools across content creation, research, productivity, design, transcription, and intelligent automation — gained through ALX Africa's Career Essentials in AI programme.</p>
+      </div>
+      <span class="skill-tag" style="align-self:flex-start; background:rgba(201,123,106,0.1); color:var(--rose); font-size:0.75rem; padding:0.4rem 1rem;">ALX Africa · 2024</span>
+    </div>
+    <div class="ai-tools-grid">
+      <div class="ai-tool-chip"><span class="ai-tool-dot rose"></span>ChatGPT</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot sage"></span>ClickUp AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot rose"></span>Consensus AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot warm"></span>DeepSeek</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot sage"></span>ElevenLabs</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot rose"></span>Figma AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot warm"></span>Fireflies</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot sage"></span>Folge</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot rose"></span>Genie AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot warm"></span>Infogram</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot sage"></span>Julius AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot rose"></span>Lumen5</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot warm"></span>Miro AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot sage"></span>NotebookLM</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot rose"></span>Notion AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot warm"></span>Otter AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot sage"></span>RunwayML</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot rose"></span>v0.dev</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot warm"></span>Venturus AI</div>
+      <div class="ai-tool-chip"><span class="ai-tool-dot sage"></span>Walter Writes AI</div>
+    </div>
+  </div>
+
+  <!-- Row 3: Soft skills + Leadership + Languages -->
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon rose">🤝</div>
+      <h3>Soft Skills</h3>
+      <p>Human-centred abilities that underpin every collaboration, stakeholder engagement, and leadership moment.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Interpersonal Skills</span>
+        <span class="skill-tag">Critical Thinking</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Adaptability</span>
+        <span class="skill-tag">Attention to Detail</span>
+        <span class="skill-tag">Collaboration</span>
+        <span class="skill-tag">Management</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon sage">🎓</div>
+      <h3>Leadership &amp; Strategy</h3>
+      <p>MBA candidate shaping strategic thinking through McKinsey's NGLP and cross-functional project leadership.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">McKinsey NGLP</span>
+        <span class="skill-tag">MBA</span>
+        <span class="skill-tag">Mentoring</span>
+        <span class="skill-tag">Project Mgmt</span>
+        <span class="skill-tag">Agile</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon warm">🌍</div>
+      <h3>Multilingual Communication</h3>
+      <p>Fluent across five South African languages — bridging cultural divides and building inclusive workplace connections.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">English</span>
+        <span class="skill-tag">Xhosa</span>
+        <span class="skill-tag">Zulu</span>
+        <span class="skill-tag">Sesotho</span>
+        <span class="skill-tag">Setswana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths" style="background: var(--cream);">
+  <p class="section-eyebrow fade-in">What Defines Me</p>
+  <h2 class="section-heading fade-in">Personal <em>Strengths</em></h2>
+
+  <div class="strengths-grid">
+
+    <!-- Talent & Skills -->
+    <div class="strength-category fade-in">
+      <div class="strength-cat-header">
+        <div class="strength-cat-icon" style="background: rgba(201,123,106,0.12);">🎯</div>
+        <div>
+          <p class="strength-cat-label">Category 01</p>
+          <h3 class="strength-cat-title">Talent &amp; Skills</h3>
+        </div>
+      </div>
+      <div class="strength-list">
+        <div class="strength-item">
+          <span class="strength-num">01</span>
+          <div>
+            <strong>Data Storytelling</strong>
+            <p>Translating complex data into dashboards and reports that drive decisions across teams.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num">02</span>
+          <div>
+            <strong>Process Optimisation</strong>
+            <p>Engineering measurable improvements — 15% downtime reduction, 7% waste cut — across high-stakes environments.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num">03</span>
+          <div>
+            <strong>Multilingual Communication</strong>
+            <p>Fluency across 5 South African languages — building trust and inclusion across diverse teams.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num">04</span>
+          <div>
+            <strong>Visual &amp; Digital Design</strong>
+            <p>Creating compelling visuals through Power BI, Infogram, and Figma that make data accessible.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num">05</span>
+          <div>
+            <strong>AI Tool Fluency</strong>
+            <p>Hands-on mastery of 20 AI tools spanning content, research, productivity, and automation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Knowledge -->
+    <div class="strength-category fade-in">
+      <div class="strength-cat-header">
+        <div class="strength-cat-icon" style="background: rgba(109,138,99,0.12);">🧠</div>
+        <div>
+          <p class="strength-cat-label">Category 02</p>
+          <h3 class="strength-cat-title">Knowledge</h3>
+        </div>
+      </div>
+      <div class="strength-list">
+        <div class="strength-item">
+          <span class="strength-num" style="color:var(--sage-dk);">06</span>
+          <div>
+            <strong>Chemical &amp; Process Engineering</strong>
+            <p>Deep technical expertise in refinery operations, HAZOP, simulation tools, and manufacturing systems.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num" style="color:var(--sage-dk);">07</span>
+          <div>
+            <strong>Quality Management Systems</strong>
+            <p>Built and maintained QMS frameworks that reduced defects and ensured international compliance.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num" style="color:var(--sage-dk);">08</span>
+          <div>
+            <strong>Business Analysis</strong>
+            <p>Strong grounding in requirements gathering, stakeholder mapping, and Agile methodology.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num" style="color:var(--sage-dk);">09</span>
+          <div>
+            <strong>Environmental &amp; Safety Compliance</strong>
+            <p>Achieved a 20% emissions reduction through data-driven process modifications and compliance initiatives.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num" style="color:var(--sage-dk);">10</span>
+          <div>
+            <strong>AI &amp; Emerging Technology</strong>
+            <p>Foundational knowledge of how AI tools reshape business workflows and organisational decision-making.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Qualities -->
+    <div class="strength-category fade-in">
+      <div class="strength-cat-header">
+        <div class="strength-cat-icon" style="background: rgba(200,168,130,0.2);">⭐</div>
+        <div>
+          <p class="strength-cat-label">Category 03</p>
+          <h3 class="strength-cat-title">Professional Qualities</h3>
+        </div>
+      </div>
+      <div class="strength-list">
+        <div class="strength-item">
+          <span class="strength-num" style="color:#C8A882;">11</span>
+          <div>
+            <strong>Leadership Under Pressure</strong>
+            <p>Led capital projects from concept to execution, on time and within budget, in high-stakes environments.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num" style="color:#C8A882;">12</span>
+          <div>
+            <strong>Mentorship Mindset</strong>
+            <p>Consistently invested in developing others — from junior engineers to Microsoft Office students.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num" style="color:#C8A882;">13</span>
+          <div>
+            <strong>Adaptability</strong>
+            <p>Transitioned seamlessly across energy, manufacturing, education, and now AI — always thriving.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num" style="color:#C8A882;">14</span>
+          <div>
+            <strong>Strategic Ambition</strong>
+            <p>MBA candidate selected for McKinsey's NGLP — a clear drive for impact at the highest level.</p>
+          </div>
+        </div>
+        <div class="strength-item">
+          <span class="strength-num" style="color:#C8A882;">15</span>
+          <div>
+            <strong>Attention to Detail</strong>
+            <p>From laboratory testing protocols to QMS documentation, precision runs through every aspect of my work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI PORTFOLIO -->
+<section id="portfolio">
+  <p class="section-eyebrow fade-in">ALX Africa · Career Essentials in AI</p>
+  <h2 class="section-heading fade-in">AI <em>Portfolio</em></h2>
+  <p class="portfolio-intro fade-in">
+    A curated collection of projects and learning outcomes from the ALX Africa Career Essentials in AI programme — showcasing how I apply artificial intelligence thinking to real-world business and engineering challenges.
+  </p>
+  <div class="portfolio-grid">
+
+    <!-- NotebookLM Podcast — wide card -->
+    <div class="portfolio-card fade-in">
+      <div class="card-banner wide" style="background: linear-gradient(135deg, #3D2B1F, #7B5B4A);">
+        <span class="card-banner-icon">🎙️</span>
+        <span class="card-banner-tag">NotebookLM · Audio AI</span>
+      </div>
+      <div class="card-body">
+        <h3>AI-Generated Podcast — Career Essentials in AI</h3>
+        <p>Using Google's NotebookLM, I transformed my course learning materials into a fully AI-generated podcast conversation — demonstrating how AI can synthesise complex information into engaging, accessible audio content for broader audiences.</p>
+        <div class="card-meta">
+          <span class="card-pill pill-rose">NotebookLM</span>
+          <span class="card-pill pill-sage">Audio AI</span>
+          <span class="card-pill pill-rose">Content Creation</span>
+          <a href="https://notebooklm.google.com/notebook/d25bdfa0-6be5-42cd-b127-73d05d8dfc8a?artifactId=77a3f41d-1e21-4f71-974a-87797b3ba69e" target="_blank" class="card-link">Listen →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notion AI Tools Repository -->
+    <div class="portfolio-card fade-in">
+      <div class="card-banner ai" style="background: linear-gradient(135deg, #C97B6A, #E8B4A8);">
+        <span class="card-banner-icon">📚</span>
+        <span class="card-banner-tag">Notion AI · Repository</span>
+      </div>
+      <div class="card-body">
+        <h3>AI Tools Knowledge Repository</h3>
+        <p>A structured Notion workspace cataloguing 20+ AI tools explored during the course — including use cases, capabilities, and practical applications across business, data, design, and content creation.</p>
+        <div class="card-meta">
+          <span class="card-pill pill-rose">Notion AI</span>
+          <span class="card-pill pill-sage">Knowledge Management</span>
+          <a href="https://www.notion.so/e0c0bdf399b7427bba9b768cb2272013?v=d96c8642829042018b809b20a2b0d1eb&source=copy_link" target="_blank" class="card-link">View Repository →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infogram Data Visualisation -->
+    <div class="portfolio-card fade-in">
+      <div class="card-banner data" style="background: linear-gradient(135deg, #A8B89C, #6D8A63);">
+        <span class="card-banner-icon">📊</span>
+        <span class="card-banner-tag">Infogram · Data Viz</span>
+      </div>
+      <div class="card-body">
+        <h3>Average Salaries Per Job Title — Data Visualisation</h3>
+        <p>Created using Infogram, this interactive data visualisation presents average salary benchmarks across job titles — combining my analytical background with AI-powered design tools to communicate data clearly and compellingly.</p>
+        <div class="card-meta">
+          <span class="card-pill pill-sage">Infogram</span>
+          <span class="card-pill pill-rose">Data Visualisation</span>
+          <a href="https://infogram.com/average-salaries-per-job-titleevegarevaa-1hnp27e0rmk7y4g" target="_blank" class="card-link">View Visual →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <p class="section-eyebrow">Let's Connect</p>
+    <h2 class="section-heading">Get in <em>Touch</em></h2>
+    <p>Whether you're looking for a data analyst, a business analyst, or someone who bridges engineering with AI — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="mailto:phumlamlamla@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉️</div>
+        <div class="contact-link-text">
+          <strong>Email</strong>
+          phumlamlamla@gmail.com
+        </div>
+      </a>
+      <a href="tel:0735667382" class="contact-link">
+        <div class="contact-link-icon">📞</div>
+        <div class="contact-link-text">
+          <strong>Phone</strong>
+          073 566 7382
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/phumla-mlamla" target="_blank" class="contact-link">
+        <div class="contact-link-icon">🔗</div>
+        <div class="contact-link-text">
+          <strong>LinkedIn</strong>
+          linkedin.com/in/phumla-mlamla
+        </div>
+      </a>
+      <a href="#" class="contact-link">
+        <div class="contact-link-icon">📍</div>
+        <div class="contact-link-text">
+          <strong>Location</strong>
+          Cape Town, Western Cape, SA
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/1wjEw5FTvFz8l-VIeTVcVAy7vf8CeaAzK/view?usp=drivesdk" target="_blank" class="contact-link">
+        <div class="contact-link-icon">📄</div>
+        <div class="contact-link-text">
+          <strong>Download CV</strong>
+          View my full resume
+        </div>
+      </a>
+    </div>
+  </div>
+  <div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@company.com" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about the opportunity…"></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Phumla Mlamla · All rights reserved.</p>
+  <p>Built with care · <a href="#about">Back to top ↑</a></p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
